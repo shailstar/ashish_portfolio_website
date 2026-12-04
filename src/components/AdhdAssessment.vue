@@ -234,8 +234,8 @@ const steps = [
     text: 'Send a message on WhatsApp. We first confirm that a structured ADHD assessment is the right next step for you.',
   },
   {
-    title: 'Book and fill in the ASRS',
-    text: 'Once you book, you receive the ASRS, a brief and widely used ADHD screening questionnaire, to complete before your consultation.',
+    title: 'Fill in the ASRS, then book',
+    text: 'You receive the ASRS, a brief and widely used ADHD screening questionnaire, with a few questions about you. It is free and takes about 10 minutes. Your answers are part of the suitability check, so you book and pay only once the assessment is confirmed to suit you.',
   },
   {
     title: 'Comprehensive evaluation',
