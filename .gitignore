@@ -27,3 +27,7 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# DIVA-5 interview tool: has the doctor's signature embedded, and its exports hold patient data
+scripts/adhd-flow/diva-5-interview.html
+DIVA-5_*.json
