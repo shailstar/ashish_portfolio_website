@@ -21,6 +21,7 @@ export const PATHS = {
   vaishali: '/psychiatrist-in-vaishali-nagar',
   about: '/about',
   book: '/book',
+  therapy: '/book-therapy',
   confirmed: '/booking-confirmed',
   talks: '/talks-and-workshops',
   newsletter: '/newsletter',
@@ -47,6 +48,10 @@ export const META = {
     title: 'Book a Consultation | Dr. Ashish Yadav, Psychiatrist in Jaipur',
     description: 'Book an online or in-clinic psychiatry consultation, follow-up or adult ADHD assessment in Jaipur. Pay by Razorpay or UPI.',
   },
+  therapy: {
+    title: 'Book a Therapy Session | Dr. Ashish Yadav, Jaipur & Online',
+    description: 'Book a 50–60 minute online therapy session on Google Meet, for patients already assessed by Dr. Ashish Yadav, neuro-psychiatrist in Jaipur.',
+  },
   confirmed: {
     title: 'Booking | Dr. Ashish Yadav',
     description: '',
@@ -68,7 +73,7 @@ export const META = {
   },
   cancellation: {
     title: 'Cancellation & Refund Policy | Dr. Ashish Yadav',
-    description: 'Rescheduling, cancellation and refund terms for consultations and the adult ADHD assessment.',
+    description: 'Rescheduling, cancellation and refund terms for consultations, therapy sessions and the adult ADHD assessment.',
   },
   privacy: {
     title: 'Privacy Policy | Dr. Ashish Yadav',

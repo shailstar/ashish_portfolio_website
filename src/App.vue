@@ -31,6 +31,8 @@
 
       <BookPage v-else-if="route === 'book'" @navigate="handleNavigate" />
 
+      <BookPage v-else-if="route === 'therapy'" kind="therapy" @navigate="handleNavigate" />
+
       <BookingConfirmed v-else-if="route === 'confirmed'" @navigate="handleNavigate" />
 
       <TalksPage v-else-if="route === 'talks'" />

@@ -4,7 +4,7 @@
 // Env vars: CAL_API_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getStore } from "@netlify/blobs";
-import { SESSION_TYPES, MODES, HOLD_HOURS, durationsFor, priceFor, minutesFor, calUrlFor } from "../../src/data/booking.js";
+import { ALL_SESSION_TYPES, MODES, HOLD_HOURS, durationsFor, priceFor, minutesFor, calUrlFor } from "../../src/data/booking.js";
 
 // Unpaid bookings are released after this long
 export const HOLD_MS = HOLD_HOURS * 60 * 60 * 1000;
@@ -40,7 +40,7 @@ export const declineBooking = (uid, reason) =>
 export const sessionForBooking = (booking) => {
   const slug = booking?.eventType?.slug;
   if (!slug) return null;
-  for (const t of SESSION_TYPES) {
+  for (const t of ALL_SESSION_TYPES) {
     for (const m of MODES) {
       for (const d of durationsFor(t.id).length ? durationsFor(t.id) : [null]) {
         if (calUrlFor(t.id, m.id, d).endsWith(`/${slug}`)) {

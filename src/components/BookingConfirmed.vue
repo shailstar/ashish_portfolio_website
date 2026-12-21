@@ -45,7 +45,7 @@
 
         <ul class="bc-tips">
           <li v-if="state === 'upi'">Keep your UTR or transaction number until the appointment is confirmed.</li>
-          <li>For anyone under 18, a parent or guardian must attend the consultation.</li>
+          <li v-if="!isTherapy">For anyone under 18, a parent or guardian must attend the consultation.</li>
           <li>
             Need to reschedule? See the
             <a href="/cancellation-policy" target="_blank" rel="noopener noreferrer">cancellation policy</a>.
@@ -78,12 +78,14 @@ const booking = stored?.uid && stored.method ? stored : null
 const state = !booking ? '' : booking.method === 'upi' ? 'upi' : booking.confirmed ? 'confirmed' : 'confirming'
 const paidVia = booking?.method === 'upi' ? 'Direct UPI' : 'Razorpay'
 const when = formatSlot(booking?.start)
+const isTherapy = booking?.type === 'therapy'
+const what = isTherapy ? 'a therapy session' : 'a consultation'
 
 const whatsappHref = computed(() => {
   if (!booking) return ''
   const lines = state === 'upi'
-    ? ["Hi Dr. Ashish, I've booked a consultation and paid by UPI. Please confirm it.", '']
-    : ["Hi Dr. Ashish, I've booked and paid for a consultation.", '']
+    ? [`Hi Dr. Ashish, I've booked ${what} and paid by UPI. Please confirm it.`, '']
+    : [`Hi Dr. Ashish, I've booked and paid for ${what}.`, '']
   lines.push(`Session: ${booking.summary} (${formatPrice(booking.price)})`, `Slot: ${when || '(as booked on Cal.com)'}`)
   lines.push(state === 'upi' ? 'UTR: ' : `Payment ID: ${booking.paymentId || ''}`)
   return waLink(lines.join('\n'))

@@ -149,7 +149,7 @@ import AppointmentFAQ from './AppointmentFAQ.vue'
 
 defineEmits(['navigate'])
 
-const feesUpdated = '21 November 2026'
+const feesUpdated = '22 December 2026'
 
 const consultationTypes = [
   {
@@ -182,6 +182,15 @@ const consultationTypes = [
     ],
     cta: 'About the ADHD assessment',
     target: 'adhd',
+  },
+  {
+    id: 'therapy',
+    number: '04',
+    title: 'Therapy session',
+    price: '₹2,000 online · ₹2,500 in person',
+    description: 'For patients already assessed by Dr. Ashish. A 50–60 minute session that builds on your treatment plan, online or at either clinic in Jaipur.',
+    cta: 'Book a therapy session',
+    target: 'therapy',
   },
 ]
 
@@ -221,7 +230,9 @@ const feeRows = [
   { label: 'In-person consultation', mode: 'In Jaipur', duration: '60 min', price: '₹1,500' },
   { label: 'Follow-up consultation', mode: 'Online or in Jaipur', duration: '30 min', price: '₹500' },
   { label: 'Home visit', mode: 'Within Jaipur', duration: '45–50 min', price: '₹4,500' },
-  { label: 'Session extension', mode: 'Subject to availability', duration: '15 min', price: '₹400' },
+  { label: 'Therapy session', mode: 'Video call', duration: '50–60 min', price: '₹2,000' },
+  { label: 'Therapy session', mode: 'In Jaipur', duration: '50–60 min', price: '₹2,500' },
+  { label: 'Session extension', mode: 'Consultations only, subject to availability', duration: '15 min', price: '₹400' },
 ]
 
 const feeNotes = [
@@ -293,7 +304,7 @@ const feeNotes = [
 /* ---- Consultation types ---- */
 .types-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   margin-bottom: clamp(3.5rem, 7vw, 5rem);
 }

@@ -29,6 +29,9 @@ const CAL_EVENTS = {
   'adhd-online': 'adult-adhd-assessment-online',
   'adhd-jhotwara': 'adult-adhd-assessment-jhotwara',
   'adhd-vaishali': 'adult-adhd-assessment-vaishali-nagar',
+  'therapy-online': 'online-therapy-60-min',
+  'therapy-jhotwara': 'therapy-session-jhotwara',
+  'therapy-vaishali': 'therapy-session-vaishali-nagar',
 }
 
 export const calUrlFor = (type, mode, duration) => {
@@ -56,6 +59,15 @@ export const SESSION_TYPES = [
   { id: 'adhd', label: 'Adult ADHD assessment', hint: '60-min evaluation and report' },
 ]
 
+// Therapy is booked on its own page (/book-therapy), only by patients already assessed
+export const THERAPY = { id: 'therapy', label: 'Therapy session', hint: 'For patients already assessed' }
+
+// Where therapy can be booked for now. Add 'jhotwara' and 'vaishali' once their Cal.com events exist.
+export const THERAPY_MODES = ['online']
+
+// Every session the payment server can take a booking for
+export const ALL_SESSION_TYPES = [...SESSION_TYPES, THERAPY]
+
 export const MODES = [
   { id: 'online', label: 'Online', hint: 'Google Meet' },
   { id: 'jhotwara', label: 'Jhotwara clinic', hint: 'Shri Ram Hospital' },
@@ -66,13 +78,15 @@ export const MODES = [
 export const priceFor = (type, mode, duration) => {
   if (type === 'follow-up') return 500
   if (type === 'adhd') return mode === 'online' ? 3500 : 4000
+  if (type === 'therapy') return mode === 'online' ? 2000 : 2500
   return duration === 60 ? 1500 : 800
 }
 
 export const durationsFor = (type) => (type === 'first' ? [30, 60] : [])
 
 // Length shown in summaries
-export const minutesFor = (type, duration) => (type === 'first' ? duration : type === 'adhd' ? 60 : 30)
+export const minutesFor = (type, duration) =>
+  type === 'first' ? duration : type === 'adhd' ? 60 : type === 'therapy' ? '50–60' : 30
 
 export const formatPrice = (amount) => `₹${amount.toLocaleString('en-IN')}`
 

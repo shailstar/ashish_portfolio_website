@@ -10,8 +10,8 @@
           <em>refund policy.</em>
         </h1>
         <p class="policy-lead">
-          This policy covers online, in-person and home-visit consultations, follow-ups and the adult ADHD
-          assessment. Please read it before you pay. If anything is unclear, ask on WhatsApp first.
+          This policy covers online, in-person and home-visit consultations, follow-ups, therapy sessions and the
+          adult ADHD assessment. Please read it before you pay. If anything is unclear, ask on WhatsApp first.
         </p>
         <p class="policy-updated">Effective from: {{ effectiveDate }}</p>
       </header>
@@ -75,13 +75,13 @@ defineEmits(['navigate'])
 
 const RESCHEDULE_MSG = "Hi Dr. Ashish, I'd like to reschedule / cancel my appointment.\nName:\nAppointment date:\nPayment ref:"
 
-const effectiveDate = '24 October 2026'
+const effectiveDate = '21 December 2026'
 
 const summary = [
   'You can reschedule once, free, with at least 24 hours\' notice.',
-  'Sessions end at the booked time. Extra time is ₹400 per 15 minutes, only if the next slot is free.',
+  'Sessions end at the booked time. Extra time is ₹400 per 15 minutes, only if the next slot is free (not available for therapy sessions).',
   'Once an appointment is confirmed, the fee is not refunded, because that time is kept aside for you.',
-  'If the clinic cancels, or the ADHD assessment turns out not to be suitable for you, you get a full refund.',
+  'If the clinic cancels, or an ADHD assessment or therapy booking turns out not to be suitable for you, you get a full refund.',
 ]
 
 const sections = [
@@ -105,7 +105,7 @@ const sections = [
     title: 'Session time and extra time',
     rules: [
       "Each session ends at its booked time, even if the conversation is still going. This keeps every patient's appointment on time.",
-      'If more time is needed, a 15-minute extension can be added for ₹400, only if the next slot is free and it is agreed before the extra time begins.',
+      'If more time is needed in a consultation, a 15-minute extension can be added for ₹400, only if the next slot is free and it is agreed before the extra time begins. Therapy sessions cannot be extended.',
       'If you join late, the session still ends at the booked time and the full fee applies.',
       'Anything that could not be covered can be taken up in a follow-up consultation.',
     ],
@@ -125,6 +125,17 @@ const sections = [
       'Once your comprehensive evaluation appointment is confirmed, the fee is non-refundable, just like a regular consultation.',
       'The evaluation appointment follows the same rescheduling and missed-appointment rules as any other consultation.',
       'The assessment does not guarantee a particular diagnosis, prescription or certificate.',
+    ],
+  },
+  {
+    id: 'therapy',
+    title: 'Therapy sessions',
+    rules: [
+      'Therapy sessions are only for patients Dr. Ashish has already assessed in a consultation.',
+      'If a therapy session is booked by someone who has not been assessed yet, the booking is cancelled and the fee is refunded in full. You are welcome to book a first consultation instead.',
+      'Each therapy session lasts 50–60 minutes and ends at its booked time. Extra time cannot be added to a therapy session.',
+      'Therapy sessions follow the same rescheduling rules as consultations: one free reschedule with at least 24 hours\' notice.',
+      'Once a therapy session is confirmed, the fee is non-refundable. Cancelling within 24 hours, or not joining at all, is treated as a completed session.',
     ],
   },
   {

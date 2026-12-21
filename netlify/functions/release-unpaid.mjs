@@ -8,7 +8,7 @@ const REASON = "Payment was not received within 2 hours, so this slot has been r
 export default async () => {
   const pending = (await listPendingBookings()) || [];
   for (const booking of pending) {
-    // Only the consultation calendars on the booking page
+    // Only the calendars on the consultation and therapy booking pages
     if (!sessionForBooking(booking)) continue;
     try {
       const record = await getRecord(booking.uid);

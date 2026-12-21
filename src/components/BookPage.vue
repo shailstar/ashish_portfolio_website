@@ -1,7 +1,30 @@
 <template>
   <section class="bk">
     <div class="bk-container">
-      <header class="bk-hero">
+      <header v-if="isTherapy" class="bk-hero">
+        <div class="eyebrow">Book a therapy session</div>
+        <h1 class="bk-title">
+          Book your therapy session,
+          <em>in three simple steps.</em>
+        </h1>
+        <p class="bk-lead">
+          Therapy sessions are for people Dr. Ashish has already assessed in a consultation, so each session builds on
+          the plan you made together. Depending on that plan, sessions may use CBT, CBT for insomnia, and yogic
+          breathing and mind-body practices.
+        </p>
+        <ul class="bk-facts">
+          <li><span class="bk-facts-label">Length</span>50–60 minutes</li>
+          <li><span class="bk-facts-label">Where</span>{{ modes.map((m) => m.label).join(', ') }}</li>
+          <li><span class="bk-facts-label">Fee</span>{{ therapyFee }}</li>
+          <li><span class="bk-facts-label">Who it's for</span>Patients already assessed by Dr. Ashish</li>
+        </ul>
+        <p class="bk-sameday">
+          New to the clinic? <a href="/book" @click.prevent="emit('navigate', 'book')">Book a first consultation</a>
+          first.
+        </p>
+      </header>
+
+      <header v-else class="bk-hero">
         <div class="eyebrow">Book a consultation</div>
         <h1 class="bk-title">
           Book your consultation,
@@ -25,7 +48,21 @@
         </div>
 
         <template v-if="!held">
-          <fieldset class="bk-group">
+          <fieldset v-if="isTherapy" class="bk-group">
+            <legend class="bk-legend">Have you had a consultation with Dr. Ashish?</legend>
+            <label :class="['bk-option', 'bk-check', { selected: assessed }]">
+              <input v-model="assessed" type="checkbox" name="assessed" />
+              <span class="bk-check-box" aria-hidden="true">{{ assessed ? '✓' : '' }}</span>
+              <span>
+                <span class="bk-option-label">Yes, Dr. Ashish has already assessed me</span>
+                <span class="bk-option-hint">
+                  Therapy bookings from people who have not been assessed yet are cancelled and refunded in full.
+                </span>
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset v-else class="bk-group">
             <legend class="bk-legend">What do you need?</legend>
             <div class="bk-options bk-options-3">
               <label v-for="t in SESSION_TYPES" :key="t.id" :class="['bk-option', { selected: type === t.id }]">
@@ -36,10 +73,10 @@
             </div>
           </fieldset>
 
-          <fieldset class="bk-group">
+          <fieldset v-if="modes.length > 1" class="bk-group">
             <legend class="bk-legend">Where?</legend>
             <div class="bk-options bk-options-3">
-              <label v-for="m in MODES" :key="m.id" :class="['bk-option', { selected: mode === m.id }]">
+              <label v-for="m in modes" :key="m.id" :class="['bk-option', { selected: mode === m.id }]">
                 <input v-model="mode" type="radio" name="mode" :value="m.id" />
                 <span class="bk-option-label">{{ m.label }}</span>
                 <span class="bk-option-hint">{{ m.hint }}</span>
@@ -81,6 +118,14 @@
             <span class="bk-held-title">Slot held{{ heldWhen ? `: ${heldWhen}` : '' }}</span>
             <span class="bk-held-text">It is kept for you for {{ HOLD_HOURS }} hours while you pay.</span>
           </div>
+        </div>
+
+        <div v-else-if="isTherapy && !assessed" class="bk-gate">
+          <p class="bk-step-text">
+            Tick the box in step 1 to see the calendar. Not assessed yet? Therapy starts after a first consultation,
+            where you and Dr. Ashish decide together whether therapy is the right next step.
+          </p>
+          <a href="/book" class="bk-gate-link" @click.prevent="emit('navigate', 'book')">Book a first consultation &rarr;</a>
         </div>
 
         <template v-else>
@@ -161,8 +206,30 @@
         </p>
       </div>
 
+      <!-- Other options on the therapy page -->
+      <div v-if="isTherapy" class="bk-other">
+        <h2 class="bk-other-title">Looking for something else?</h2>
+        <div class="bk-other-grid">
+          <a href="/book" class="bk-other-card" @click.prevent="emit('navigate', 'book')">
+            <span class="bk-other-label">First consultation</span>
+            <span class="bk-other-text">Not assessed yet? Start here. Online or at either clinic.</span>
+            <span class="bk-other-link">Book a consultation &rarr;</span>
+          </a>
+          <a href="/book?type=follow-up" class="bk-other-card">
+            <span class="bk-other-label">Follow-up consultation</span>
+            <span class="bk-other-text">A review of your overall treatment plan with Dr. Ashish.</span>
+            <span class="bk-other-link">Book a follow-up &rarr;</span>
+          </a>
+          <a :href="waLink(THERAPY_QUESTION_MSG)" target="_blank" rel="noopener noreferrer" class="bk-other-card">
+            <span class="bk-other-label">Questions about therapy?</span>
+            <span class="bk-other-text">Ask first. You'll get a reply before you pay anything.</span>
+            <span class="bk-other-link">Ask on WhatsApp &rarr;</span>
+          </a>
+        </div>
+      </div>
+
       <!-- WhatsApp-only options -->
-      <div class="bk-other">
+      <div v-else class="bk-other">
         <h2 class="bk-other-title">Looking for something else?</h2>
         <div class="bk-other-grid">
           <a :href="waLink(HOME_VISIT_MSG)" target="_blank" rel="noopener noreferrer" class="bk-other-card">
@@ -189,28 +256,47 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import {
-  UPI_ID, UPI_QR_IMAGES, SESSION_TYPES, MODES, CONFIRM_WINDOW, HOLD_HOURS,
+  UPI_ID, UPI_QR_IMAGES, SESSION_TYPES, THERAPY, THERAPY_MODES, MODES, CONFIRM_WINDOW, HOLD_HOURS,
   priceFor, durationsFor, minutesFor, formatPrice, formatSlot, upiLink, calUrlFor, saveBooking, loadBooking,
 } from '../data/booking.js'
 import { PHONE_DISPLAY, PHONE_TEL, waLink } from '../data/clinics.js'
 
+// "consultation" is /book; "therapy" is /book-therapy, for patients already assessed
+const props = defineProps({ kind: { type: String, default: 'consultation' } })
 const emit = defineEmits(['navigate'])
+
+const isTherapy = props.kind === 'therapy'
+const types = isTherapy ? [THERAPY] : SESSION_TYPES
+// The "Where?" choice is hidden when there is only one place to book
+const modes = isTherapy ? MODES.filter((m) => THERAPY_MODES.includes(m.id)) : MODES
+
+// Therapy fee line in the page header, e.g. "₹2,000 online · ₹2,500 in person"
+const therapyFee = [
+  THERAPY_MODES.includes('online') && `${formatPrice(priceFor('therapy', 'online'))} online`,
+  THERAPY_MODES.some((m) => m !== 'online') && `${formatPrice(priceFor('therapy', 'jhotwara'))} in person`,
+].filter(Boolean).join(' · ')
 
 const HOME_VISIT_MSG = "Hi Dr. Ashish, I'd like to book a home visit in Jaipur. My area is: "
 const SHALBY_MSG = "Hi Dr. Ashish, I'd like an evening appointment at Shalby Hospital, Vaishali Nagar."
 const QUESTION_MSG = "Hi Dr. Ashish, I'd like to book a consultation but I'm not sure which one I need."
+const THERAPY_QUESTION_MSG = 'Hi Dr. Ashish, I have a question about booking a therapy session.'
 
 // A slot booked earlier in this visit and not paid yet, so a page refresh goes straight back to payment
 const stored = loadBooking()
-const held = ref(stored?.uid && !stored.method && Date.now() - stored.at < HOLD_HOURS * 3600000 ? stored : null)
+// (only on the page it was booked from: a held therapy slot is not shown on /book, and the other way round)
+const heldHere = stored?.uid && !stored.method && (stored.type === 'therapy') === isTherapy
+const held = ref(heldHere && Date.now() - stored.at < HOLD_HOURS * 3600000 ? stored : null)
 
 // A shared link can preselect the session, e.g. /book?type=adhd&mode=online
 const params = new URLSearchParams(import.meta.env.SSR ? '' : window.location.search)
 const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback)
 
-const type = ref(held.value?.type || pick(params.get('type'), SESSION_TYPES.map((t) => t.id), 'first'))
-const mode = ref(held.value?.mode || pick(params.get('mode'), MODES.map((m) => m.id), 'online'))
+const type = ref(held.value?.type || pick(params.get('type'), types.map((t) => t.id), types[0].id))
+const mode = ref(held.value?.mode || pick(params.get('mode'), modes.map((m) => m.id), modes[0].id))
 const duration = ref(held.value?.duration || pick(Number(params.get('duration')), durationsFor(type.value), 60))
+
+// Therapy page: the calendar shows only once the patient confirms they have been assessed
+const assessed = ref(!!held.value)
 
 const durations = computed(() => durationsFor(type.value))
 const price = computed(() => priceFor(type.value, mode.value, duration.value))
@@ -220,7 +306,7 @@ watch(type, (t) => {
 })
 
 const summary = computed(() => {
-  const t = SESSION_TYPES.find((x) => x.id === type.value).label
+  const t = types.find((x) => x.id === type.value).label
   const m = MODES.find((x) => x.id === mode.value).label
   return [t, m, `${minutesFor(type.value, duration.value)} min`].join(' · ')
 })
@@ -394,6 +480,31 @@ const copyUpi = async () => {
   font-weight: 700;
 }
 
+/* ---- Therapy page: key facts ---- */
+.bk-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-facts li {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.bk-facts-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+
 /* ---- Steps ---- */
 .bk-step {
   margin-top: 2rem;
@@ -564,6 +675,53 @@ const copyUpi = async () => {
 .bk-option-hint {
   font-size: var(--fs-sm);
   color: var(--text-muted);
+}
+
+.bk-check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bk-check > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.bk-check-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  border: 1.5px solid var(--border-brand);
+  border-radius: var(--radius-xs);
+  background: var(--surface-card);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.bk-check.selected .bk-check-box {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.bk-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bk-gate .bk-step-text {
+  margin: 0;
+}
+
+.bk-gate-link {
+  font-weight: 700;
 }
 
 .bk-option-tag {

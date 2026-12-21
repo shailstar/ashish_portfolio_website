@@ -150,7 +150,14 @@ const menu = [
       { label: '2-minute self assessment', hint: 'Opens in a new tab', url: '/assessment.html' },
     ],
   },
-  { id: 'fees', label: 'Fees & Booking', path: '/fees' },
+  {
+    label: 'Fees & Booking',
+    children: [
+      { id: 'fees', label: 'Fees', hint: 'Every fee, listed upfront', path: '/fees' },
+      { id: 'book', label: 'Book a consultation', hint: 'First visit, follow-up or ADHD assessment', path: '/book' },
+      { id: 'therapy', label: 'Book a therapy session', hint: 'For patients already assessed', path: '/book-therapy' },
+    ],
+  },
   {
     label: 'Location',
     children: [
