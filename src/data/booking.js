@@ -11,6 +11,7 @@ export const UPI_QR_IMAGES = {
   500: '/upi/upi-499.png',
   3500: '/upi/upi-3499.png',
   4000: '/upi/upi-3999.png',
+  2000: '/upi/upi-2000.jpg',
 }
 
 // Cal.com booking calendar for each session. Each event must have "Requires confirmation" on:
