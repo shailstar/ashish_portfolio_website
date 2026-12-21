@@ -40,6 +40,7 @@
         <div class="steps-actions">
           <button class="cta-button" @click="$emit('navigate', 'book')">Book a consultation</button>
           <button class="steps-link" @click="$emit('navigate', 'fees')">See fees &amp; what's included &rarr;</button>
+          <button class="steps-link" @click="$emit('navigate', 'therapy')">Already assessed? Book a therapy session &rarr;</button>
         </div>
       </div>
     </div>
