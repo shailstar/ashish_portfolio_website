@@ -1,0 +1,5 @@
+# Webinar tool for psychiatrists: reachable by link or QR only, kept out of search results
+/tele-consult-check
+  X-Robots-Tag: noindex, nofollow
+/tele-consult-check.html
+  X-Robots-Tag: noindex, nofollow

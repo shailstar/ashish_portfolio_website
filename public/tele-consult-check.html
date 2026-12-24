@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tele-consult check for psychiatrists | Dr. Ashish Yadav</title>
+<meta name="description" content="An interactive checklist for psychiatrists in India to click through before and during a tele-consultation. Answer a few questions about the call, tick the checks that apply, see which drug lists may be prescribed, and get a summary of what is still open plus a note to copy into the record. Two short extra checklists cover social media posts and remote e-signing of reports.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://drashishyadav.com/tele-consult-check">
+<link rel="icon" type="image/png" href="/favicon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KR1KJNXVDB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KR1KJNXVDB');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F5EF,#141917);--card:light-dark(#FFFFFF,#1E2521);--ink:light-dark(#1C2321,#EEF0EA);--mut:light-dark(#5B625C,#A9B2A6);
+--line:light-dark(#E4E0D3,#333C37);--sage:#A3B18A;--sage-d:light-dark(#566640,#BCCAA2);--sage-bg:light-dark(#E9EDE0,#26301F);
+--gold:#C2A46F;--gold-d:light-dark(#7A5F26,#D8BD86);--gold-bg:light-dark(#F3EBDA,#2E281B);--stop:light-dark(#8C2F1C,#EE9A82);--stop-bg:light-dark(#F6E4DE,#3A221C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:24px;margin-bottom:14px}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:#1C2321;color:#F7F5EF;padding-top:clamp(24px,4vw,44px)}
+header .in,main{max-width:1180px;margin:0 auto}
+header p{margin:10px 0 0;color:#C9D1C2;max-width:62ch}
+header .by{font-size:14px;color:#A9B3A3;margin-top:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}
+nav button{font:600 16px Inter,sans-serif;color:#C9D1C2;background:transparent;border:0;border-bottom:4px solid transparent;padding:10px 14px 12px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--gold)}
+nav button:focus-visible,button:focus-visible,input:focus-visible+span,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding-top:28px;padding-bottom:40px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,28px);margin-bottom:20px}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.qt{font-weight:600;margin:0 0 8px}
+.cite{font-size:13px;color:var(--mut);font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:500 16px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt[aria-pressed=true]{background:var(--sage-d);border-color:var(--sage-d);color:light-dark(#fff,#141917)}
+.opt.flag[aria-pressed=true]{background:var(--stop);border-color:var(--stop);color:light-dark(#fff,#141917)}
+input[type=date]{font:16px Inter,sans-serif;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.type{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--gold-bg);color:var(--ink);font-weight:600}
+.grp{font-size:14px;font-weight:700;color:var(--gold-d);margin:16px 0 4px}
+.grp:first-of-type{margin-top:0}
+label.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer;border-top:1px solid var(--line)}
+label.ck input{position:absolute;opacity:0;width:1px;height:1px}
+label.ck span.b{flex:none;width:24px;height:24px;border:2px solid var(--sage-d);border-radius:6px;margin-top:1px;display:grid;place-items:center}
+label.ck input:checked+span.b{background:var(--sage-d)}
+label.ck input:checked+span.b::after{content:"";width:6px;height:12px;border:solid light-dark(#fff,#141917);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label.ck input:checked~span.t{color:var(--mut)}
+.rx{display:grid;gap:8px}
+.rx div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.rx b{font:700 22px 'Playfair Display',serif;text-align:center}
+.rx .ok{background:var(--sage-bg)}.rx .no{background:var(--stop-bg)}.rx .ok b{color:var(--sage-d)}.rx .no b{color:var(--stop)}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin:6px 0;font-size:15px}
+aside{position:sticky;top:16px}
+@media(max-width:900px){aside{position:static}}
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.st{padding:20px 22px;background:var(--sage-bg)}
+.st.warn{background:var(--gold-bg)}.st.stop{background:var(--stop-bg)}
+.st strong{display:block;font:700 26px/1.15 'Playfair Display',serif}
+.st.stop strong{color:var(--stop)}
+.st span{color:var(--mut);font-size:15px}
+.rb{padding:6px 22px 20px}
+.rb h3{font-size:14px;margin:16px 0 6px;color:var(--gold-d)}
+.rb ul{margin:0;padding-left:20px}.rb li{margin:4px 0;font-size:15px}
+.rb li.s{color:var(--stop);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 22px}
+.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:#1C2321;color:#F7F5EF;cursor:pointer}
+:root[data-theme=dark] .btn{background:var(--gold);color:#141917}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--gold);color:#141917}}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+textarea{width:100%;min-height:150px;font:14px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.msg{font-size:14px;color:var(--sage-d);padding:0 22px 16px;margin:0}
+.lead{color:var(--mut);margin:-6px 0 14px}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--mut)}
+footer .in{max-width:1180px;margin:0 auto}
+footer p{margin:4px 0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="pad">
+<div class="in">
+<h1>Tele-consult check</h1>
+<p>Click through it before and during a tele-consult. It shows only the checks that apply, which drug lists you may prescribe, and at the end what is still open.</p>
+<p class="by">Nothing you click is saved or sent anywhere. No patient details are asked.</p>
+<nav role="tablist" id="tabs">
+<button role="tab" id="t-consult" data-tab="consult" aria-selected="true">Tele-consult</button>
+<button role="tab" id="t-post" data-tab="post" aria-selected="false">Before you post</button>
+<button role="tab" id="t-sign" data-tab="sign" aria-selected="false">Before you e-sign</button>
+</nav>
+</div>
+</header>
+
+<main class="pad">
+<div id="left">
+<div id="p-consult">
+<section class="box"><h2>The situation</h2><div id="qs"></div><div id="ctype"></div></section>
+<section class="box"><h2>Checks</h2><p class="lead">Tick each one as you do it.</p><div id="cks"></div></section>
+<section class="box"><h2>Any of these? See them in person</h2><p class="lead">Tap any that apply.</p><div class="opts" id="flags"></div></section>
+<section class="box"><h2>What you may prescribe</h2><div id="rx"></div>
+<details><summary>Which drugs are in each list</summary>
+<p><b>List A</b> · escitalopram, fluoxetine, imipramine · lithium, carbamazepine, sodium valproate · haloperidol, risperidone, olanzapine · trihexyphenidyl · clonazepam, clobazam · phenobarbitone, phenytoin. Injectable fluphenazine, haloperidol, promethazine only to a doctor or health worker on a joint video call.</p>
+<p><b>List B</b> · every other psychiatric drug that is not Schedule X or NDPS: other antidepressants (sertraline, desvenlafaxine, vortioxetine…), other antipsychotics (aripiprazole, quetiapine, clozapine, lurasidone…), anti-craving drugs, anti-dementia drugs, atomoxetine, clonidine, modafinil, lamotrigine, oxcarbazepine, divalproex, propranolol, buspirone, pregabalin. Newer molecules not named anywhere count here, unless they are Schedule X or NDPS.</p>
+<p><b>List C, never online</b> · anything in Schedule X or the NDPS Act: other benzodiazepines, zolpidem, buprenorphine, methadone, tramadol, codeine, morphine, ketamine.</p>
+<p class="cite">Telepsychiatry Operational Guidelines 2020, section 7; BoG-MCI modification of 11 Apr 2020.</p>
+</details>
+</section>
+</div>
+
+<div id="p-post" hidden>
+<section class="box"><h2>Before you post</h2><p class="lead">Any reel, carousel, story, ad, website, Google or Practo listing. NMC notice of 6 Oct 2026.</p><div id="ck-post"></div></section>
+</div>
+
+<div id="p-sign" hidden>
+<section class="box"><h2>Before you e-sign</h2><p class="lead">Reports, interpretations, discharge summaries signed away from the hospital. NMC advisory of 13 Oct 2026.</p><div id="ck-sign"></div></section>
+</div>
+</div>
+
+<aside>
+<div class="res">
+<div class="st" id="st"><strong id="st-h"></strong><span id="st-s"></span></div>
+<div class="rb" id="rb"></div>
+<div class="btns" id="btns-consult">
+<button class="btn" id="copy">Copy note for the record</button>
+<button class="btn alt" id="example">Try an example</button>
+<button class="btn alt" id="reset">New consult</button>
+</div>
+<div class="btns" id="btns-list" hidden><button class="btn alt" id="reset2">Clear</button></div>
+<p class="msg" id="msg" hidden></p>
+<div class="rb" id="fallback" hidden><textarea id="note" readonly aria-label="Note for the record"></textarea></div>
+</div>
+</aside>
+</main>
+
+<footer class="pad"><div class="in">
+<p>Dr. Ashish Yadav · Consultant Psychiatrist · MBBS, DNB (Psychiatry) · RMC-34789 · for the webinar “The digital psychiatrist and the NMC”, 24 Dec 2026, The Cortex Advisory.</p>
+<p>Built from the Telemedicine Practice Guidelines 2020 (TPG), the BoG-MCI drug-list modification of April 2020, the IPS / NIMHANS / TSI Telepsychiatry Operational Guidelines 2020, the Mental Healthcare Act 2017, and NMC notices of 6 and 13 Oct 2026. An educational aid, not legal advice; your judgment decides. Check nmc.org.in for changes.</p>
+</div></footer>
+
+<script>
+{
+const QS=[
+ {id:'who',q:'Who started the consult?',o:[['patient','The patient'],['family','Family or caregiver'],['pro','A doctor or health worker']],c:'TPG 3.4'},
+ {id:'present',q:'Is the patient on the call?',o:[['yes','Yes'],['no','No']],when:a=>a.who==='family'},
+ {id:'loc',q:'Where is the patient right now?',o:[['in','In India'],['out','Outside India']],c:'TPG 1.2'},
+ {id:'age',q:'Patient’s age',o:[['adult','18 or over'],['minor','Under 18']],c:'TPG 3.2'},
+ {id:'mode',q:'Mode',o:[['video','Video'],['audio','Audio'],['text','Text or chat']],c:'TPG 3.3'},
+ {id:'inp',q:'Seen by you in person, for this condition, in the last 6 months?',o:[['yes','Yes'],['no','No']],c:'TPG 3.6'},
+ {id:'same',q:'Same condition, nothing new outside it, and you recall the context?',o:[['yes','Yes'],['no','No']],when:a=>a.inp==='yes',c:'TPG 3.6.2'},
+ {id:'cap',q:'Capacity to consent?',o:[['yes','Present'],['no','Absent']],when:a=>a.who==='family'&&a.present==='yes'&&a.age==='adult',c:'MHCA s. 81, assessed on video'}
+];
+const FLAGS=[['risk','Suicidal intent or risk of violence'],['emerg','An emergency'],['wants','Patient wants to come in person'],['law','Patient in conflict with the law'],['pocso','POCSO concern: report under s. 19'],['cert','Certificate or records requested'],['coerce','Signs of coercion'],['nodx','No provisional diagnosis possible']];
+const POST=[
+ ['cred','Name, qualification and registration number are on it','Expl. III'],
+ ['edu','It educates; it doesn’t promote my practice or ask for patients','5.1'],
+ ['testi','No testimonial, review, thank-you message or patient story, even with consent','Expl. V, 6.2'],
+ ['best','No “best”, “No.1”, “guaranteed” or success numbers','8.1 iii, ix'],
+ ['offer','No free consult, discount or limited-time offer','8.1 x'],
+ ['ident','No patient can be identified: face, name, voice, marks','6.4, 7.4'],
+ ['ai','AI-made or AI-altered content is labelled as AI','7.2'],
+ ['fees','No money tied to patients: no lead or referral fees','8.1 vii, viii']];
+const SIGN=[
+ ['emp','I’m appointed, empanelled or contracted here, with lawful access to the records','E'],
+ ['rev','I reviewed enough to form an opinion; if not, I don’t sign yet','B'],
+ ['own','It’s my own login: no token, OTP or password shared or left with staff','J'],
+ ['exam','No examination the law requires is being skipped (MHCA admissions, certificates)','C'],
+ ['resp','I take full responsibility; the signature is only the mode','C']];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=()=>({tab:'consult',a:{},last:'',ck:{},fl:{},post:{},sign:{}});
+let S=fresh();
+
+const typeOf=a=>a.inp==='no'||a.same==='no'?'first':(a.inp==='yes'&&a.same==='yes'?'follow':null);
+const vis=a=>QS.filter(q=>!q.when||q.when(a));
+
+function checks(a){
+ const fam=a.who==='family',absent=fam&&a.present==='no',L=[];
+ const add=(g,id,t,c)=>L.push({g,id,t,c});
+ add('Before','id','Confirmed the patient’s name and age (age proof if in doubt)','TPG 3.2');
+ add('Before','me','Told them my name, qualification and registration number','TPG 3.2');
+ add('Before','loc','Noted where the patient is','Telepsychiatry 5.2');
+ if(a.age==='minor')add('Before','adult','An adult is with them and that adult’s identity is confirmed','TPG 3.2');
+ if(fam)add('Before','fid','Checked the relative’s ID and a document proving the relationship','Telepsychiatry 6.1');
+ if(absent)add('Before','auth','Saw a recent authorisation letter from the patient','Telepsychiatry 6.2');
+ if(a.who&&a.who!=='patient')add('Before','cons',absent?'Recorded consent of the family or nominated representative':'Recorded the patient’s explicit consent','TPG 3.4');
+ if(fam&&a.present==='yes')add('During','safe','Asked the patient if they feel safe talking in front of family','Telepsychiatry 6.1');
+ add('During','risk','Screened for self-harm, violence, substances and safeguarding');
+ add('During','dx','Reached a provisional diagnosis','TPG 3.7.4');
+ add('During','plan','Told them how to reach me between visits and what to do in an emergency: 112, Tele-MANAS 14416','Telepsychiatry 5.2');
+ add('After','rx','Prescription: my registration number, patient’s name and age, diagnosis (an ICD code is fine), generic names','TPG 3.2, Telepsychiatry 7.5');
+ add('After','rxm','Mode and type written, e.g. “Tele-consult · Video · Follow-up”');
+ add('After','ph','Sending to a pharmacy only with the patient’s explicit consent','TPG 3.7.4');
+ add('After','log','Kept the call or chat log and any reports used','TPG 3.7.2');
+ add('After','next','Set the next in-person date','TPG 3.6');
+ add('After','fee','Gave a receipt for any fee','TPG 3.7.3');
+ return L;
+}
+function stops(a){
+ const r=[];
+ if(a.loc==='out')r.push('Patient is outside India: not a tele-consult under the guidelines. Share a treatment summary on written request; no prescription.');
+ const t=typeOf(a);
+ if(a.who==='family'&&a.present==='no'&&t==='first')r.push('Patient absent on a first consult: health education only, advise in person.');
+ if(a.cap==='no'&&t==='first')r.push('Capacity absent on a first consult: see in person.');
+ if(a.cap==='yes'&&a.mode&&a.mode!=='video')r.push('Capacity can be assessed only on video: switch to video first.');
+ FLAGS.forEach(([k,t])=>{if(S.fl[k])r.push(t)});
+ return r;
+}
+function rxRows(a){
+ const t=typeOf(a),blocked=a.loc==='out'||(a.who==='family'&&a.present==='no'&&t==='first');
+ if(!t||!a.mode)return null;
+ if(blocked)return [['O','no','No prescription in this situation'],['A','no','No prescription'],['B','no','No prescription'],['C','no','Never online']];
+ const v=a.mode==='video';
+ return t==='first'?[
+  ['O','ok','Allowed, any mode'],
+  ['A',v?'ok':'no',v?'Allowed: first consult on video':'Needs video on a first consult'],
+  ['B','no','Not on a first consult'],
+  ['C','no','Never online']]:[
+  ['O','ok','Allowed, any mode'],
+  ['A','ok','Allowed as a refill, any mode'],
+  ['B','ok','Allowed as an add-on, any mode'],
+  ['C','no','Never online']];
+}
+function due(){
+ if(!S.last)return null;
+ const [y,m,d]=S.last.split('-').map(Number);const e=new Date(y,m-1+6,d);
+ const now=new Date();now.setHours(0,0,0,0);
+ return {e,txt:e.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),days:Math.round((e-now)/864e5)};
+}
+const ckHTML=(id,t,c,on)=>`<label class="ck"><input type="checkbox" id="${id}" ${on?'checked':''}><span class="b"></span><span class="t">${esc(t)}${c?` <span class="cite">${esc(c)}</span>`:''}</span></label>`;
+
+function render(){
+ const a=S.a;
+ for(const t of ['consult','post','sign']){$('p-'+t).hidden=S.tab!==t;$('t-'+t).setAttribute('aria-selected',S.tab===t)}
+ $('btns-consult').hidden=S.tab!=='consult';$('btns-list').hidden=S.tab==='consult';
+ if(S.tab!=='consult'){$('fallback').hidden=true}
+ // questions
+ $('qs').innerHTML=vis(a).map(q=>`<div class="q"><p class="qt">${esc(q.q)}${q.c?` <span class="cite">${esc(q.c)}</span>`:''}</p><div class="opts">${q.o.map(([v,l])=>`<button class="opt" data-q="${q.id}" data-v="${v}" aria-pressed="${a[q.id]===v}">${esc(l)}</button>`).join('')}</div>${q.id==='inp'&&a.inp==='yes'?`<p class="qt" style="margin-top:12px">Date of that in-person visit <span class="cite">optional, to track the 6-month window</span></p><input type="date" id="last" value="${esc(S.last)}">`:''}</div>`).join('');
+ const t=typeOf(a);
+ $('ctype').innerHTML=t?`<span class="type">${t==='first'?'Not a follow-up: first-consult limits apply':'This is a follow-up'}</span>`:'';
+ // checks
+ let g='';$('cks').innerHTML=checks(a).map(c=>{const h=(c.g!==g?`<p class="grp">${c.g}</p>`:'')+ckHTML('c-'+c.id,c.t,c.c,S.ck[c.id]);g=c.g;return h}).join('');
+ $('flags').innerHTML=FLAGS.map(([k,l])=>`<button class="opt flag" data-f="${k}" aria-pressed="${!!S.fl[k]}">${esc(l)}</button>`).join('');
+ const rr=rxRows(a);
+ $('rx').innerHTML=rr?`<div class="rx">${rr.map(([l,s,txt])=>`<div class="${s}"><b>${l}</b><span>${esc(txt)}</span></div>`).join('')}</div>`:'<p class="lead" style="margin:0">Answer mode and the in-person question above to see this.</p>';
+ $('ck-post').innerHTML=POST.map(([k,tx,c])=>ckHTML('p-'+k,tx,c,S.post[k])).join('');
+ $('ck-sign').innerHTML=SIGN.map(([k,tx,c])=>ckHTML('s-'+k,tx,c,S.sign[k])).join('');
+ summary();
+}
+
+function setStatus(cls,h,s){$('st').className='st'+(cls?' '+cls:'');$('st-h').textContent=h;$('st-s').textContent=s}
+const ul=(title,items,cls)=>items.length?`<h3>${esc(title)}</h3><ul>${items.map(i=>`<li${cls?` class="${cls}"`:''}>${esc(i)}</li>`).join('')}</ul>`:'';
+
+function summary(){
+ if(S.tab!=='consult'){
+  const L=S.tab==='post'?POST:SIGN,st=S.tab==='post'?S.post:S.sign,open=L.filter(([k])=>!st[k]).map(([,t])=>t);
+  if(!open.length)setStatus('',S.tab==='post'?'Good to post':'Good to sign','Every check is ticked.');
+  else setStatus('warn',`${open.length} of ${L.length} still open`,S.tab==='post'?'Fix these before it goes live.':'Hold the signature until these are true.');
+  $('rb').innerHTML=ul('Still open',open);
+  return;
+ }
+ const a=S.a,qs=vis(a),unans=qs.filter(q=>!a[q.id]).length,sp=stops(a),L=checks(a),open=L.filter(c=>!S.ck[c.id]).map(c=>c.t),t=typeOf(a),d=due();
+ if(sp.length)setStatus('stop','See in person','Something here takes this out of a tele-consult.');
+ else if(unans)setStatus('warn','Start with the situation',`${unans} question${unans>1?'s':''} left above.`);
+ else if(open.length)setStatus('warn',`${open.length} check${open.length>1?'s':''} still open`,`${L.length-open.length} of ${L.length} done.`);
+ else setStatus('','All covered','Every check that applies is ticked.');
+ const keep=[];
+ if(t==='first'){keep.push('Until you see them in person, follow-up rules don’t apply: no List B, List A only on video.')}
+ if(t==='follow'){
+  if(d)keep.push(d.days<0?`The 6-month window closed on ${d.txt}: follow-up rules no longer apply.`:`Follow-up window closes on ${d.txt} (${d.days} days). See them in person before then.`);
+  else keep.push('Book an in-person visit before 6 months from the last one, or the next tele-visit becomes a first consult.');
+ }
+ if(a.who==='family'&&a.present==='no'&&t==='follow')keep.push('Each consult without the patient needs a recently issued authorisation letter.');
+ if(a.mode==='text')keep.push('Text suits refills and logistics; move to video or a call if anything new comes up.');
+ $('rb').innerHTML=ul('Stop',sp,'s')+ul('Still open',open)+ul('Keep track of',keep);
+}
+
+function note(){
+ const a=S.a,t=typeOf(a),m={video:'Video',audio:'Audio',text:'Text'}[a.mode]||'mode not set',w={patient:'patient (implied consent)',family:a.present==='no'?'family, patient absent':'family, patient present',pro:'doctor or health worker'}[a.who]||'not set';
+ const L=checks(a),done=L.filter(c=>S.ck[c.id]).map(c=>c.t),open=L.filter(c=>!S.ck[c.id]).map(c=>c.t),rr=rxRows(a)||[],ok=rr.filter(r=>r[1]==='ok').map(r=>r[0]),sp=stops(a),d=due();
+ const lines=[`Tele-consult · ${m} · ${t==='follow'?'Follow-up':t==='first'?'Not a follow-up (first-consult limits)':'type not set'}`,
+ `Started by: ${w}. Patient location: ${a.loc==='in'?'India':a.loc==='out'?'outside India':'not noted'}. Age group: ${a.age==='minor'?'under 18':a.age==='adult'?'adult':'not noted'}.`];
+ if(a.cap)lines.push(`Capacity to consent: ${a.cap==='yes'?'present':'absent'} (assessed on video).`);
+ if(sp.length)lines.push('Stop / in person: '+sp.join(' '));
+ lines.push('Lists permitted: '+(ok.length?ok.join(', '):'none')+'. List C not prescribed.');
+ if(done.length)lines.push('Done: '+done.join('; ')+'.');
+ if(open.length)lines.push('Open: '+open.join('; ')+'.');
+ if(d)lines.push(`Next in-person visit due by: ${d.txt}.`);
+ return lines.join('\n');
+}
+
+function flash(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(flash.h);flash.h=setTimeout(()=>{$('msg').hidden=true},2500)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){S.tab=b.dataset.tab}
+ else if(b.dataset.q){const q=b.dataset.q;S.a[q]=S.a[q]===b.dataset.v?undefined:b.dataset.v;
+  for(const x of QS)if(x.when&&!x.when(S.a))delete S.a[x.id];}
+ else if(b.dataset.f){S.fl[b.dataset.f]=!S.fl[b.dataset.f]}
+ else if(b.id==='reset'){S={...fresh(),tab:'consult'};$('fallback').hidden=true}
+ else if(b.id==='reset2'){if(S.tab==='post')S.post={};else S.sign={}}
+ else if(b.id==='example'){S={...fresh(),a:{who:'family',present:'yes',loc:'in',age:'adult',mode:'video',inp:'yes',same:'yes',cap:'yes'},ck:{id:1,me:1,loc:1,fid:1,cons:1,risk:1}};flash('Example loaded: a family-started video follow-up. Press New consult to clear.')}
+ else if(b.id==='copy'){const n=note();$('note').value=n;
+  navigator.clipboard?.writeText(n).then(()=>flash('Note copied. Paste it into your record.'),()=>{$('fallback').hidden=false;flash('Copy is blocked here: select the text below.')})??($('fallback').hidden=false);
+  hot();return}
+ else return;
+ render();hot();
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='last'){S.last=el.value;summary();hot();return}
+ if(el.type!=='checkbox')return;
+ const k=el.id.slice(2),v=el.checked;
+ if(el.id.startsWith('c-'))S.ck[k]=v;else if(el.id.startsWith('p-'))S.post[k]=v;else if(el.id.startsWith('s-'))S.sign[k]=v;
+ summary();hot();
+});
+addEventListener('keydown',e=>{
+ if(!e.target.closest('#tabs')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ const tabs=['consult','post','sign'],i=(tabs.indexOf(S.tab)+(e.key==='ArrowRight'?1:2))%3;S.tab=tabs[i];render();$('t-'+S.tab).focus();hot();
+});
+function hot(){}
+render();
+}
+</script>
+</body>
+</html>
